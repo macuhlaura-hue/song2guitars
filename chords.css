@@ -1,0 +1,11 @@
+/* chords.css — slog za diagrame akordov */
+.chordbox svg{
+  shape-rendering:geometricPrecision;
+}
+.chordbox .cname{
+  letter-spacing:.2px;
+}
+@media (max-width:420px){
+  .chordbox{min-width:64px;padding:5px 6px 3px}
+  .sheet{font-size:14px;line-height:2}
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Song2Guitar</title>
+<meta name="theme-color" content="#14110e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="chords.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>🎸 Song2Guitar</h1>
+  <p class="sub">Poišči pesem, poglej akorde, igraj zraven.</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2><span class="step">1</span> Poišči pesem</h2>
+    <div class="searchrow">
+      <input id="q" type="search" inputmode="search" autocomplete="off"
+             placeholder="Izvajalec ali naslov, npr. Dylan">
+      <button id="btnSearch" class="primary">IŠČI</button>
+    </div>
+    <div id="suggestions" class="suggestions"></div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="card" id="playerCard">
+    <h2><span class="step">2</span> Naloži svojo pesem</h2>
+    <p class="hint">Izberi zvočno datoteko s telefona — predvajala se bo v ozadju, medtem ko gledaš akorde.</p>
+    <label class="filebtn">
+      <input id="audio" type="file" accept="audio/*">
+      <span>Izberi zvočno datoteko</span>
+    </label>
+    <div id="player" class="player hidden">
+      <div class="ptitle" id="ptitle"></div>
+      <audio id="audioEl" controls playsinline preload="metadata"></audio>
+      <div class="prow">
+        <label class="tempo">
+          Hitrost
+          <input id="rate" type="range" min="0.5" max="1.5" step="0.05" value="1">
+          <span id="rateVal">1.00×</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="songCard">
+    <h2><span class="step">3</span> Akordi</h2>
+    <div id="empty" class="empty">Izberi pesem zgoraj in akordi se bodo prikazali tukaj.</div>
+    <div id="song" class="hidden">
+      <div class="songhead">
+        <div>
+          <div class="songtitle" id="songTitle"></div>
+          <div class="songartist" id="songArtist"></div>
+        </div>
+        <div class="controls">
+          <label class="transpose">
+            Transponiraj
+            <button class="tbtn" id="tDown" aria-label="Polton nižje">−</button>
+            <span id="tVal">0</span>
+            <button class="tbtn" id="tUp" aria-label="Polton višje">+</button>
+          </label>
+          <button class="tbtn wide" id="tReset">Ponastavi</button>
+        </div>
+      </div>
+      <div id="chordRow" class="chordrow"></div>
+      <div id="sheet" class="sheet"></div>
+      <p class="meta" id="songMeta"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Prva različica. Akordi prihajajo iz majhne vgrajene baze (javna domena in tradicionalne pesmi).</p>
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="chords.js" onerror="document.getElementById('results').innerHTML='&lt;p class=&quot;empty&quot;&gt;Datoteka chords.js se ni naložila.&lt;/p&gt;'"></script>
+<script src="songs.js" onerror="document.getElementById('results').innerHTML='&lt;p class=&quot;empty&quot;&gt;Datoteka songs.js se ni naložila — baza pesmi manjka.&lt;/p&gt;'"></script>
+<script src="app.js" onerror="document.getElementById('results').innerHTML='&lt;p class=&quot;empty&quot;&gt;Datoteka app.js se ni naložila.&lt;/p&gt;'"></script>
+</body>
+</html>

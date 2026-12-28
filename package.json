@@ -1,0 +1,10 @@
+{
+  "name": "song2guitar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Poišči akorde za kitaro in bas, transponiraj in igraj zraven svoje pesmi.",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "start": "npx --yes serve ."
+  }
+}
